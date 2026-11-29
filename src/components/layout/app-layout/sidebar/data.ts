@@ -4,6 +4,7 @@ import {
 import type { NavItem } from './types'
 import LinkIcon from '@/icons/layout/LinkIcon.vue'
 import ExecutionIcon from '@/icons/layout/ExecutionIcon.vue'
+import KeyIcon from '@/icons/layout/KeyIcon.vue'
 
 export const navItems: NavItem[] = [
   {
@@ -30,13 +31,27 @@ export const navItems: NavItem[] = [
       },
     ],
   },
-   {
+  {
     icon: ExecutionIcon,
     name: 'Execution',
     subItems: [
       {
         name: 'Execution List',
         path: '/execution',
+      },
+      {
+        name: 'Http Stream',
+        path: '/execution/http-stream',
+      },
+    ],
+  },
+  {
+    icon: KeyIcon,
+    name: 'Api Key',
+    subItems: [
+      {
+        name: 'Api Key List',
+        path: '/api-keys',
       },
     ],
   },
