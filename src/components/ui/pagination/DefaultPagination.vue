@@ -40,7 +40,7 @@ const goNext = () => {
       <div class="flex items-center gap-2">
         <PaginationPrevious href="#" size="icon" variant="outline" :disabled="currentPage <= 1"
           @click.prevent="goPrevious" />
-        <h1 class="mx-2">{{ currentPage }}</h1>
+        <h1 class="mx-2 dark:text-white">{{ currentPage }}</h1>
         <PaginationNext href="#" size="icon" variant="outline" :disabled="isLast" @click.prevent="goNext" />
       </div>
     </div>
@@ -53,7 +53,7 @@ const goNext = () => {
             <PaginationPrevious href="#" size="icon" variant="outline" :disabled="currentPage <= 1"
               @click.prevent="goPrevious" />
           </PaginationItem>
-          <h1 class="mx-2">{{ currentPage }}</h1>
+          <h1 class="mx-2 dark:text-white">{{ currentPage }}</h1>
           <PaginationItem>
             <PaginationNext href="#" size="icon" variant="outline" :disabled="isLast" @click.prevent="goNext" />
           </PaginationItem>

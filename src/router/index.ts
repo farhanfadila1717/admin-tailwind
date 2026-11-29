@@ -55,13 +55,22 @@ const router = createRouter({
         title: 'Create Platform',
       },
     },
-     {
+    {
       path: '/execution',
       name: 'Execution',
       component: () => import('../views/Execution/ExecutionList.vue'),
       meta: {
         title: 'Daftar Execution',
       },
+    },
+    {
+      path: '/execution/http-stream',
+      name: 'HttpStream',
+      component: () => import('../views/Clients/HttpStream.vue'),
+      meta: {
+        title: 'Http Stream',
+      },
+      props: true,
     },
     {
       path: '/execution/:id',
@@ -71,6 +80,14 @@ const router = createRouter({
         title: 'Detail Execution',
       },
       props: true,
+    },
+    {
+      path: '/api-keys',
+      name: 'ApiKeys',
+      component: () => import('../views/ApiKeys/ApiKeysList.vue'),
+      meta: {
+        title: 'Api Keys',
+      },
     },
     {
       path: '/calendar',
