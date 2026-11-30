@@ -1,5 +1,5 @@
 export interface PlatformSummary {
-  PlatformIntegrationId: Number
+  PlatformIntegrationId: number
   PlatformIntegrationUserDefinedName: string
   PlatformIntegrationExternalId: string
   PlatformIntegrationStatus: string
@@ -13,4 +13,8 @@ export interface PlatformCreateRequest {
   platform_id: string
   platform_external_id: string
   platform_user_defined_name: string
+}
+
+export interface PlatformVerifyResponse {
+  RawConnectionCode: string
 }

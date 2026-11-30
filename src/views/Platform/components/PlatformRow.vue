@@ -5,6 +5,10 @@ import { cn } from '@/utils/cn'
 import { ArrowRightIcon } from '@/icons/layout'
 import { useRouter } from 'vue-router'
 import type { PlatformSummary } from '@/types/platform'
+import VerifiyIcon from '@/icons/layout/VerifiyIcon.vue'
+import PlayIcon from '@/icons/layout/PlayIcon.vue'
+import PlatformVerify from './PlatformVerify.vue'
+import { ref } from 'vue'
 
 export interface PlatformRow {
   item: PlatformSummary
@@ -18,9 +22,13 @@ function goToDetail(event: MouseEvent) {
   if ((event.target as HTMLElement).closest('a, button')) return
   router.push(`/agents/${props.item.PlatformIntegrationId}`)
 }
+
+const showVerifyDialog = ref(false)
+
 </script>
 
 <template>
+  <PlatformVerify v-model:open="showVerifyDialog" :-platform-integration-id="props.item.PlatformIntegrationId" />
   <TableRow :class="cn('cursor-pointer')" @click="goToDetail">
     <TableCell class="px-6 py-4 text-start">
       <div class="flex items-center gap-3">
@@ -49,13 +57,15 @@ function goToDetail(event: MouseEvent) {
       </span>
     </TableCell>
 
-    <TableCell class="px-6 py-4 text-start">
-      <RouterLink :to="`/platform/${item.PlatformIntegrationId}`" class="mt-auto">
-        <Button class="self-start">
-          Detail
-          <ArrowRightIcon />
-        </Button>
-      </RouterLink>
+    <TableCell class="px-6 py-4 text-start flex space-x-2">
+      <Button class="self-start">
+        Start
+        <PlayIcon />
+      </Button>
+      <Button variant="outline" class="self-start" @click="showVerifyDialog = true">
+        Verify
+        <VerifiyIcon />
+      </Button>
     </TableCell>
 
   </TableRow>
