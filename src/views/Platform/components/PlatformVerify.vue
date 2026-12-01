@@ -76,7 +76,7 @@ watch(open, (isOpen) => {
       </div>
 
       <DialogFooter>
-        <Button variant="outline" @click="fetchPlatformVerify">
+        <Button v-if="qrCodeData" variant="outline" @click="fetchPlatformVerify">
           Refresh
           <RefreshIcon />
         </Button>

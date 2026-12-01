@@ -9,6 +9,7 @@ import VerifiyIcon from '@/icons/layout/VerifiyIcon.vue'
 import PlayIcon from '@/icons/layout/PlayIcon.vue'
 import PlatformVerify from './PlatformVerify.vue'
 import { ref } from 'vue'
+import StopIcon from '@/icons/layout/StopIcon.vue'
 
 export interface PlatformRow {
   item: PlatformSummary
@@ -24,6 +25,7 @@ function goToDetail(event: MouseEvent) {
 }
 
 const showVerifyDialog = ref(false)
+const isRunning = ref(false)
 
 </script>
 
@@ -58,9 +60,9 @@ const showVerifyDialog = ref(false)
     </TableCell>
 
     <TableCell class="px-6 py-4 text-start flex space-x-2">
-      <Button class="self-start">
-        Start
-        <PlayIcon />
+      <Button :variant="isRunning ? 'destructive' : 'default'" class="self-start" @click="isRunning = !isRunning">
+        {{ isRunning ? 'Stop' : 'Start' }}
+        <component :is="isRunning ? StopIcon : PlayIcon" />
       </Button>
       <Button variant="outline" class="self-start" @click="showVerifyDialog = true">
         Verify
