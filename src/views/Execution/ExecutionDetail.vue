@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import AdminLayout from '@/components/layout/AdminLayout.vue';
-import StringExtensions from '@/extensions/StringExtensions';
+import AgentChat from './components/AgentChat.vue';
 import { getExecutionDetail } from '@/services/execution.service';
 import type { ExecutionData } from '@/types/execution';
 import { computed, onMounted, ref } from 'vue';
@@ -35,12 +35,12 @@ const details = computed(() => [
 ])
 
 
-const queueMs = computed(
-  () => new Date(executionDetail.value!.started_at).getTime() - new Date(executionDetail.value!.created_at).getTime(),
-)
-const runMs = computed(
-  () => new Date(executionDetail.value!.completed_at).getTime() - new Date(executionDetail.value!.started_at).getTime(),
-)
+// const queueMs = computed(
+//   () => new Date(executionDetail.value!.started_at).getTime() - new Date(executionDetail.value!.created_at).getTime(),
+// )
+// const runMs = computed(
+//   () => new Date(executionDetail.value!.completed_at).getTime() - new Date(executionDetail.value!.started_at).getTime(),
+// )
 
 const fmtDuration = (ms: number) => (ms >= 1000 ? `${(ms / 1000).toFixed(2)} s` : `${ms} ms`)
 
@@ -57,8 +57,8 @@ const fmtTime = (iso: string) =>
 
 const timeline = computed(() => [
   { label: 'Created', time: executionDetail.value?.created_at, note: 'Execution queued' },
-  { label: 'Started', time: executionDetail.value?.started_at, note: `Waited ${fmtDuration(queueMs.value)}` },
-  { label: 'Completed', time: executionDetail.value?.completed_at, note: `Ran for ${fmtDuration(runMs.value)}` },
+  // { label: 'Started', time: executionDetail.value?.started_at ?? '', note: `Waited ${fmtDuration(queueMs.value)}` },
+  // { label: 'Completed', time: executionDetail.value?.completed_at ?? '', note: `Ran for ${fmtDuration(runMs.value)}` },
 ])
 
 
@@ -166,6 +166,12 @@ onMounted(fetchAiAgentKnowledgeList)
             {{ errorText ?? 'No errors. This execution finished without problems.' }}
           </p>
         </section>
+
+        <!-- <section class="rounded-2xl border border-gray-200 bg-white p-5 dark:border-gray-800 dark:bg-white/[0.03]">
+          <h1>Stream Section</h1>
+        </section> -->
+        <AgentChat url="https://nexus.mindlabs.id/mccarthy/ai-agent/executions/events/subscribe"
+          :build-body="(text: any) => ({ agent_id: 'agent_customer_support', input: text, execution_id: executionId })" />
       </div>
 
       <!-- Right Side -->
