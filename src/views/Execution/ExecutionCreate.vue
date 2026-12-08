@@ -9,9 +9,9 @@ import FieldLabel from "@/components/ui/field/FieldLabel.vue";
 import { Input } from '@/components/ui/input';
 import { Textarea } from "@/components/ui/textarea";
 import { createExecution } from "@/services/execution.service";
-import { useFailedDialog } from '@/composables/useFailedDialog'
+import { useConfirmDialog } from '@/composables/useConfirmDialog'
 
-const { showFailed } = useFailedDialog()
+const { showFailed } = useConfirmDialog()
 
 const router = useRouter();
 
@@ -54,16 +54,23 @@ async function handleSubmit() {
     })
 
     if (!response.IsSuccess) {
-      throw 'Failed to Create new Execution'
+      const retry = await showFailed({
+        title: 'Error',
+        message: 'Failed to Create new exection',
+        withCancel: true,
+      })
+      return;
     }
-  } catch (error) {
-    console.error("Failed to create execution:", error);
-    // errorMessage.value = "Failed to create execution. Please try again.";
+
     const retry = await showFailed({
-      title: 'Order failed',
-      message: String(error),
+      title: 'Success',
+      message: 'Succcess added new Execution',
       withCancel: true,
     })
+  } catch (error) {
+    console.error("Failed to create execution:", error);
+    errorMessage.value = "Failed to create execution. Please try again.";
+
   } finally {
     loading.value = false;
   }

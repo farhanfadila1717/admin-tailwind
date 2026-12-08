@@ -6,6 +6,7 @@ import DialogHeader from './DialogHeader.vue'
 import DialogTitle from './DialogTitle.vue'
 import DialogDescription from './DialogDescription.vue'
 import DialogFooter from './DialogFooter.vue'
+import Button from '../button/Button.vue'
 
 const props = withDefaults(defineProps<{
     modelValue: boolean
@@ -48,23 +49,19 @@ const onOk = () => {
 
 <template>
     <Dialog v-model:open="open">
-        <DialogContent class="sm:max-w-[480px] text-center">
+        <DialogContent class="sm:max-w-[480px]">
             <DialogHeader>
                 <DialogTitle>{{ title }}</DialogTitle>
                 <DialogDescription>{{ message }}</DialogDescription>
             </DialogHeader>
 
             <DialogFooter class="sm:justify-center">
-                <button v-if="withCancel" type="button"
-                    class="rounded-lg px-4 py-3 text-sm font-medium text-gray-700 ring-1 ring-inset ring-gray-300 hover:bg-gray-50 dark:text-gray-400 dark:ring-gray-700 dark:hover:bg-white/[0.03]"
-                    @click="open = false">
+                <Button v-if="withCancel" type="button" variant="outline" @click="open = false">
                     {{ cancelText }}
-                </button>
-                <button type="button"
-                    class="rounded-lg bg-error-500 px-4 py-3 text-sm font-medium text-white hover:bg-error-600"
-                    @click="onOk">
+                </Button>
+                <Button variant="default" @click="onOk">
                     {{ okText }}
-                </button>
+                </Button>
             </DialogFooter>
         </DialogContent>
     </Dialog>

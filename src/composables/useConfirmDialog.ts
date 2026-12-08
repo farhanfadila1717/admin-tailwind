@@ -1,6 +1,6 @@
 import { reactive, readonly } from 'vue'
 
-export interface FailedDialogOptions {
+export interface ConfirmDialogOptions {
     title?: string
     message: string
     okText?: string
@@ -25,13 +25,13 @@ function settle(ok: boolean) {
     resolver = null
 }
 
-export function useFailedDialog() {
+export function useConfirmDialog() {
     /** Resolves true when the OK button is clicked, false on cancel / backdrop / Esc. */
-    const showFailed = (opts: FailedDialogOptions): Promise<boolean> => {
+    const showFailed = (opts: ConfirmDialogOptions): Promise<boolean> => {
         settle(false) // close any pending dialog first
         Object.assign(state, {
             title: 'Something went wrong',
-            okText: 'Try Again',
+            okText: 'Oke',
             cancelText: 'Cancel',
             withCancel: false,
             ...opts,
