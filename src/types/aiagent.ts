@@ -1,7 +1,7 @@
 export interface AiAgent {
-  id: Number
+  id: number
   type: string
-  author_id: Number
+  author_id: number
   behavior: string
   description: string
   created_at: string
@@ -17,7 +17,7 @@ export interface AiAgentCreateRequest {
   AiAgentName: string
   AiAgentDescription: string
   AiAgentBehaviour: string
-  AiAgentLinkedPlatformIntegrationId: Number[]
+  AiAgentLinkedPlatformIntegrationId: number[]
 }
 
 export interface KnowledgeSummaryResponse {

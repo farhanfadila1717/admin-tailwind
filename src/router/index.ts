@@ -73,6 +73,15 @@ const router = createRouter({
       props: true,
     },
     {
+      path: '/execution/create',
+      name: 'ExecutionCreate',
+      component: () => import('../views/Execution/ExecutionCreate.vue'),
+      meta: {
+        title: 'Create Execution',
+      },
+      props: true,
+    },
+    {
       path: '/execution/:id',
       name: 'ExecutionDetail',
       component: () => import('../views/Execution/ExecutionDetail.vue'),

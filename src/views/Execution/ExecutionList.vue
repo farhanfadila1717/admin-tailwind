@@ -49,7 +49,7 @@ onMounted(fetchAiAgentList)
   <AdminLayout>
     <div class="flex items-center justify-between">
       <h1 class="text-2xl font-bold dark:text-white">Execution List</h1>
-      <RouterLink to="/platform/create">
+      <RouterLink to="/execution/create">
         <Button class="mt-4" variant="outline">
           Create
           <PlusIcon />
