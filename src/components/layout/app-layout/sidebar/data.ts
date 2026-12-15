@@ -5,6 +5,7 @@ import type { NavItem } from './types'
 import LinkIcon from '@/icons/layout/LinkIcon.vue'
 import ExecutionIcon from '@/icons/layout/ExecutionIcon.vue'
 import KeyIcon from '@/icons/layout/KeyIcon.vue'
+import ChatIcon from '@/icons/layout/ChatIcon.vue'
 
 export const navItems: NavItem[] = [
   {
@@ -22,12 +23,12 @@ export const navItems: NavItem[] = [
     ],
   },
   {
-    icon: LinkIcon,
-    name: 'Platform',
+    icon: ChatIcon,
+    name: 'Conversation',
     subItems: [
       {
-        name: 'Platform List',
-        path: '/platform',
+        name: 'Conversation List',
+        path: '/conversation',
       },
     ],
   },
@@ -45,16 +46,18 @@ export const navItems: NavItem[] = [
       },
     ],
   },
+
   {
-    icon: KeyIcon,
-    name: 'Api Key',
+    icon: LinkIcon,
+    name: 'Platform',
     subItems: [
       {
-        name: 'Api Key List',
-        path: '/api-keys',
+        name: 'Platform List',
+        path: '/platform',
       },
     ],
   },
+
   // {
   //   icon: LayoutGridIcon,
   //   name: 'Dashboard',
@@ -91,14 +94,16 @@ export const navItems: NavItem[] = [
 ]
 
 export const othersItems: NavItem[] = [
-  // {
-  //   icon: PieChartIcon,
-  //   name: 'Charts',
-  //   subItems: [
-  //     { name: 'Line Chart', path: '/line-chart' },
-  //     { name: 'Bar Chart', path: '/bar-chart' },
-  //   ],
-  // },
+  {
+    icon: KeyIcon,
+    name: 'Api Key',
+    subItems: [
+      {
+        name: 'Api Key List',
+        path: '/api-keys',
+      },
+    ],
+  },
   // {
   //   icon: BoxIcon,
   //   name: 'UI Elements',

@@ -10,7 +10,7 @@ import type { MenuType, NavItem } from './types'
 
 const menuSections: { type: MenuType; label: string; items: NavItem[] }[] = [
   { type: 'main', label: 'Menu', items: navItems },
-  // { type: 'others', label: 'Others', items: othersItems },
+  { type: 'others', label: 'Others', items: othersItems },
 ]
 
 const findMatchingSubmenu = (path: string) => {

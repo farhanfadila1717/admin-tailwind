@@ -99,6 +99,30 @@ const router = createRouter({
       },
     },
     {
+      path: '/conversation',
+      name: 'Conversation',
+      component: () => import('../views/Conversation/ConversationList.vue'),
+      meta: {
+        title: 'Daftar Conversation',
+      },
+    },
+    {
+      path: '/conversation/create',
+      name: 'ConversationCreate',
+      component: () => import('../views/Conversation/ConversationCreate.vue'),
+      meta: {
+        title: 'Create Conversation',
+      },
+    },
+    {
+      path: '/conversation/:id',
+      name: 'ConversationDetail',
+      component: () => import('../views/Conversation/ConversationDetail.vue'),
+      meta: {
+        title: 'Detail Conversation',
+      },
+    },
+    {
       path: '/calendar',
       name: 'Calendar',
       component: () => import('../views/Calendar.vue'),
